@@ -48,18 +48,24 @@ class EmployeesController < ApplicationController
   def metrics
     if params[:country]
       salaries = Employee.where(country: params[:country]).pluck(:salary)
+      avg = salaries.any? ? salaries.sum / salaries.size.to_f : 0
+
       render json: {
         country: params[:country],
         min: salaries.min,
         max: salaries.max,
-        avg: salaries.sum / salaries.size.to_f
+        avg: avg
       }
+
     elsif params[:job_title]
       salaries = Employee.where(job_title: params[:job_title]).pluck(:salary)
+      avg = salaries.any? ? salaries.sum / salaries.size.to_f : 0
+
       render json: {
         job_title: params[:job_title],
-        avg: salaries.sum / salaries.size.to_f
+        avg: avg
       }
+
     else
       render json: { error: "Specify country or job_title" }, status: :unprocessable_entity
     end
