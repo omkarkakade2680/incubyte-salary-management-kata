@@ -4,6 +4,10 @@ class EmployeesController < ApplicationController
 			render json: {}, status: :created
 	end
 
+	def index
+		render json: Employee.all, status: :ok
+	end
+	
 	private
 
 	def employee_params
