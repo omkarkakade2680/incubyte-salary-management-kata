@@ -3,16 +3,23 @@ require 'rails_helper'
 RSpec.describe "Employees API", type: :request do
   describe "POST /employees" do
     it "creates an employee" do
-      expect {
-        post "/employees", params: {
-          full_name: "Omkar Kakade",
-          job_title: "Software Engineer",
-          country: "India",
-          salary: 120000
-        }
-      }.to change(Employee, :count).by(1)
+      post "/employees", params: {
+        employee: { full_name: "Omkar Umesh Kakade", job_title: "Dev", country: "India", salary: 50000 }
+      }
 
       expect(response).to have_http_status(:created)
+      expect(Employee.last.full_name).to eq("Omkar Umesh Kakade")
+    end
+  end
+
+  describe "GET /employees" do
+    it "returns all employees" do
+      Employee.create!(full_name: "Omkar", job_title: "Dev", country: "India", salary: 50000)
+      Employee.create!(full_name: "John", job_title: "Dev", country: "United States", salary: 70000)
+
+      get "/employees"
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body).size).to eq(2)
     end
   end
 end
