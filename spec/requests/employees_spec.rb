@@ -32,7 +32,7 @@ RSpec.describe "Employees API", type: :request do
       expect(json["full_name"]).to eq("Omkar")
     end
   end
-  
+
   describe "PATCH /employees/:id" do
     it "updates an employee" do
       emp = Employee.create!(full_name: "Omkar", job_title: "Dev", country: "India", salary: 50000)
@@ -41,7 +41,7 @@ RSpec.describe "Employees API", type: :request do
       expect(emp.reload.salary).to eq(60000)
     end
   end
-  
+
   describe "DELETE /employees/:id" do
     it "deletes an employee" do
       emp = Employee.create!(full_name: "Omkar", job_title: "Dev", country: "India", salary: 50000)
@@ -68,7 +68,7 @@ RSpec.describe "Employees API", type: :request do
       Employee.create!(full_name: "John", job_title: "Dev", country: "India", salary: 70000)
       Employee.create!(full_name: "Alice", job_title: "QA", country: "United States", salary: 60000)
     end
-  
+
     it "returns metrics by country" do
       get "/employees/metrics", params: { country: "India" }
       json = JSON.parse(response.body)
@@ -76,7 +76,7 @@ RSpec.describe "Employees API", type: :request do
       expect(json["max"]).to eq(70000)
       expect(json["avg"]).to eq(60000)
     end
-  
+
     it "returns metrics by job_title" do
       get "/employees/metrics", params: { job_title: "Dev" }
       json = JSON.parse(response.body)
