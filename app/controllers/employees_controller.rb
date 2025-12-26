@@ -44,7 +44,26 @@ class EmployeesController < ApplicationController
 	rescue ActiveRecord::RecordNotFound
 		render json: { error: "Employee not found" }, status: :not_found
 	end
-	
+
+	def metrics
+		if params[:country]
+			salaries = Employee.where(country: params[:country]).pluck(:salary)
+			render json: {
+				country: params[:country],
+				min: salaries.min,
+				max: salaries.max,
+				avg: salaries.sum / salaries.size.to_f
+			}
+		elsif params[:job_title]
+			salaries = Employee.where(job_title: params[:job_title]).pluck(:salary)
+			render json: {
+				job_title: params[:job_title],
+				avg: salaries.sum / salaries.size.to_f
+			}
+		else
+			render json: { error: "Specify country or job_title" }, status: :unprocessable_entity
+		end
+	end
 
   private
 

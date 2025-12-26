@@ -61,4 +61,26 @@ RSpec.describe "Employees API", type: :request do
       expect(json["net_salary"]).to eq(45000)
     end
   end
+
+  describe "GET /employees/metrics" do
+    before do
+      Employee.create!(full_name: "Omkar", job_title: "Dev", country: "India", salary: 50000)
+      Employee.create!(full_name: "John", job_title: "Dev", country: "India", salary: 70000)
+      Employee.create!(full_name: "Alice", job_title: "QA", country: "United States", salary: 60000)
+    end
+  
+    it "returns metrics by country" do
+      get "/employees/metrics", params: { country: "India" }
+      json = JSON.parse(response.body)
+      expect(json["min"]).to eq(50000)
+      expect(json["max"]).to eq(70000)
+      expect(json["avg"]).to eq(60000)
+    end
+  
+    it "returns metrics by job_title" do
+      get "/employees/metrics", params: { job_title: "Dev" }
+      json = JSON.parse(response.body)
+      expect(json["avg"]).to eq(60000)
+    end
+  end
 end
