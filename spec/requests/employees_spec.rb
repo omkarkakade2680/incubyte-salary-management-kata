@@ -51,5 +51,14 @@ RSpec.describe "Employees API", type: :request do
       expect(response).to have_http_status(:no_content)
     end
   end
-  
+
+  describe "GET /employees/:id/salary" do
+    it "returns salary calculation" do
+      emp = Employee.create!(full_name: "Omkar", job_title: "Dev", country: "India", salary: 50000)
+      get "/employees/#{emp.id}/salary"
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json["net_salary"]).to eq(45000)
+    end
+  end
 end

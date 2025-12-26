@@ -37,6 +37,13 @@ class EmployeesController < ApplicationController
 	rescue ActiveRecord::RecordNotFound
 		render json: { error: "Employee not found" }, status: :not_found
 	end
+
+	def salary
+		employee = Employee.find(params[:id])
+		render json: SalaryCalculator.new(employee).call
+	rescue ActiveRecord::RecordNotFound
+		render json: { error: "Employee not found" }, status: :not_found
+	end
 	
 
   private
